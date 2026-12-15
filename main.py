@@ -40,6 +40,13 @@ Error checklist:
 def main() -> None:
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
     assert ENTRY.strip()
+    # Worked-example arithmetic, checked on every run so the guide
+    # can never drift from the numbers it claims the formula spills.
+    totals = {"Rent": 1200, "Food": 80 + 20, "Travel": 300}
+    ranked = sorted(totals.items(), key=lambda kv: -kv[1])
+    assert ranked == [("Rent", 1200), ("Travel", 300), ("Food", 100)]
+    for name, total in ranked:
+        assert f"{name} | {total}" in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
